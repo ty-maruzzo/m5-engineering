@@ -1,0 +1,99 @@
+#+TITLE: LILITH — Apple M5 research plan
+#+STARTUP: overview
+#+FILETAGS: :lilith:m5:research:
+#+OPTIONS: toc:2 num:nil
+
+* Research question
+Can one Apple M5 Mac run a local AI assistant while I work in CAD or
+play a game? How much performance does each application give up when
+the two run together?
+
+Start with local inference, CAD and gaming on their own. Repeat each
+pair on the same machine with the same settings. Define what counts as
+usable before testing. Keep conclusions specific to the Mac tested.
+
+* First session [0/5]
+- [ ] Fill in the [[file:docs/hardware.md][machine record]] for M5-01.
+- [ ] Review the [[file:docs/methodology.md][measurement rules]].
+- [ ] Choose a model and set a minimum usable generation rate in [[file:experiments/ai/01-local-inference/README.md][AI-01]].
+- [ ] Run one warm-up and five measured attempts. Fill in the [[file:experiments/ai/01-local-inference/runs.csv][CSV run log]].
+- [ ] Summarize the median, range and failures in AI-01 and update the [[file:README.md][public index]].
+
+* Repository layout
+#+begin_example
+lilith/
+├── lilith.org                 Research plan and checklist
+├── README.md                  Public index of experiments and results
+├── .gitignore
+├── docs/
+│   ├── hardware.md            Mac configurations and setup IDs
+│   └── methodology.md         Rules shared across tests
+├── experiments/
+│   ├── ai/
+│   │   └── 01-local-inference/
+│   │       ├── README.md      Procedure and findings
+│   │       └── runs.csv       Original readings
+│   ├── engineering/
+│   ├── gaming/
+│   ├── creative/
+│   ├── concurrent/
+│   └── efficiency/
+├── templates/
+│   └── experiment/
+│       ├── README.md
+│       └── runs.csv
+└── reports/
+    └── README.md              Index of study reports
+#+end_example
+
+Keep each experiment's evidence together. Add =summary.csv= for
+calculations, =figures/= for charts and =screenshots/= for supporting
+evidence when needed. Keep the original readings unchanged.
+
+* Experiment catalogue
+** [[file:experiments/ai/01-local-inference/README.md][Artificial intelligence]] [0/5]
+- [ ] AI-01 Local LLM inference — tokens per second and time to first token
+- [ ] AI-02 Image generation — seconds per image at fixed settings
+- [ ] AI-03 Speech recognition — transcription time and word error rate
+- [ ] AI-04 Computer vision — images per second and accuracy
+- [ ] AI-05 Physics prediction — latency and error against the harmonic oscillator solution. Verify device usage before attributing results to the Neural Engine.
+
+** [[file:experiments/engineering/README.md][Engineering]] [0/3]
+- [ ] ENG-01 CAD assembly — rebuild time after a repeatable edit
+- [ ] ENG-02 Engineering simulation — solve time for a fixed problem
+- [ ] ENG-03 3D rendering — time to render a reference scene
+
+** [[file:experiments/gaming/README.md][Gaming]] [0/2]
+- [ ] GAM-01 Native gaming — average FPS, 1% lows and stability
+- [ ] GAM-02 Windows game translation — compatibility and frame times
+
+** [[file:experiments/concurrent/README.md][Concurrent workloads]] [0/2]
+- [ ] CON-01 AI + CAD — compare AI-01 and ENG-01 alone and together
+- [ ] CON-02 AI + gaming — compare AI-01 and GAM-01 alone and together
+
+Record how long the tasks overlap. Compare each task with its own
+standalone result. Report both changes so a faster foreground task
+cannot hide a stalled assistant.
+
+** [[file:experiments/efficiency/README.md][Efficiency]] [0/2]
+- [ ] EFF-01 Sustained performance — compare the first and last five minutes of a 30-minute run
+- [ ] EFF-02 Battery endurance — charge used over a fixed workload and duration
+
+** [[file:experiments/creative/README.md][Optional creative work]] [0/2]
+- [ ] CRE-01 Photography — batch export time for a fixed set of RAW samples
+- [ ] CRE-02 Video editing — export time for a fixed timeline and preset
+
+* No-code publishing workflow
+1. Duplicate the [[file:templates/experiment/README.md][experiment template]] and its [[file:templates/experiment/runs.csv][run log]] into a numbered folder such as =experiments/engineering/01-assembly-rebuild/=.
+2. Write down the inputs, versions, settings, success criterion and procedure.
+3. Enter one row per attempt in Numbers, Excel or LibreOffice Calc. Include failed attempts.
+4. Export as UTF-8 CSV. Put calculations in a separate sheet and export charts as PNG or SVG.
+5. Write the findings and limitations in the experiment README. Link the evidence and update the public index.
+6. Review changes in GitHub Desktop. Check for personal details and redistribution rights before committing and publishing.
+7. Link dated PDF reports from the [[file:reports/README.md][reports index]] when combining results across tests.
+
+* Suggested GitHub listing
+- Repository name :: lilith
+- Description :: Independent research on Apple M5 performance for local AI, engineering, gaming and creative work, including concurrent workloads and energy use.
+- Topics :: apple-silicon, m5, benchmarking, local-ai, engineering, cad, gaming, performance-analysis, open-research
+- Open decision :: Choose reuse terms for the writing, figures and datasets.
